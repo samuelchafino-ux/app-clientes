@@ -169,6 +169,13 @@ body[data-s="inicio"] .brandrow{display:none}
 .club img{height:40px;width:auto;display:block}
 .me{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:end}
 .me img{width:96px;height:auto;display:block;align-self:end}
+.prop{padding:0;overflow:hidden}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;aspect-ratio:4/3;background:var(--soft);scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.prop .in{padding:16px 18px 18px;display:grid;gap:8px}
+.prop .price{font-family:var(--f-display);font-weight:800;font-size:26px;line-height:1.1}
+.prop h3{margin:0}
 footer.legal{margin-top:8px;font-size:12px;color:var(--muted);text-align:center;padding:8px 8px 0}
 @media(max-width:360px){.row2{grid-template-columns:1fr}.hero .big{grid-template-columns:1fr}}
 </style>
@@ -218,7 +225,7 @@ footer.legal{margin-top:8px;font-size:12px;color:var(--muted);text-align:center;
       <a class="tile" href="#vpo"><svg><use href="#i-shield"/></svg><b>Vivienda protegida</b><span>Requisitos VPO en Canarias.</span></a>
       <a class="tile" href="#aprender"><svg><use href="#i-book"/></svg><b>Aprende y practica</b><span>Glosario y test de 5 preguntas.</span></a>
       <a class="tile" href="#contacto"><svg><use href="#i-phone"/></svg><b>Habla conmigo</b><span>Llamada, WhatsApp u oficina.</span></a>
-      <a class="tile wide" href="https://www.remaxlanzagortacentral.es" target="_blank" rel="noopener"><svg><use href="#i-home"/></svg><div><b>Ver propiedades en venta</b><span>Todo el catálogo de la oficina en nuestra web.</span></div></a>
+      <a class="tile wide" href="#propiedades"><svg><use href="#i-home"/></svg><div><b>Ver propiedades en venta</b><span>Mis inmuebles disponibles, con fotos y precio.</span></div></a>
     </div>
 
     <div class="card">
@@ -237,6 +244,17 @@ footer.legal{margin-top:8px;font-size:12px;color:var(--muted);text-align:center;
         <article class="rev"><div class="stars" aria-label="5 estrellas">★★★★★</div><p>La gestión de Samuel Chafino fue sencillamente excelente y crucial para que pudiéramos conseguir nuestra vivienda. Un profesional excelente y totalmente recomendable.</p><b>Dixon B.</b></article>
       </div>
     </div>
+  </section>
+
+  <!-- PROPIEDADES -->
+  <section class="screen stack" data-s="propiedades" aria-label="Propiedades en venta">
+    <div class="card">
+      <div class="eyebrow">En venta</div>
+      <h2>Mis propiedades disponibles</h2>
+      <p class="lead">Desliza las fotos y escríbeme por la que te interese. Te ayudamos con tu hipoteca.</p>
+    </div>
+    <div id="props" class="stack"></div>
+    <p class="note">No dejes pasar esta ocasión. Solicita información y ven a visitarla. Consúltanos sin compromiso. Gastos de notaría, registro e impuestos no incluidos en el precio. Los datos son orientativos y pueden estar sujetos a errores u omisiones.</p>
   </section>
 
   <!-- VENDER -->
@@ -456,7 +474,6 @@ footer.legal{margin-top:8px;font-size:12px;color:var(--muted);text-align:center;
         <div class="contact-row"><svg><use href="#i-phone"/></svg><div><small>Teléfono</small><b>619 227 150</b></div></div>
         <div class="contact-row"><svg><use href="#i-mail"/></svg><div><small>Correo</small><b>samuel.chafino@remax.es</b></div></div>
         <div class="contact-row"><svg><use href="#i-pin"/></svg><div><small>Oficina REMAX Grupo Lanzagorta</small><b>C/ León y Castillo, 241, 35005 Las Palmas de Gran Canaria</b></div></div>
-        <div class="contact-row"><svg><use href="#i-home"/></svg><div><small>Web</small><b>www.remaxlanzagortacentral.es</b></div></div>
       </div>
       <a class="btn ghost block" href="https://www.google.com/maps/search/?api=1&query=Calle+Le%C3%B3n+y+Castillo+241+35005+Las+Palmas+de+Gran+Canaria" target="_blank" rel="noopener" style="margin-top:12px">Cómo llegar en Google Maps</a>
     </div>
@@ -494,7 +511,7 @@ footer.legal{margin-top:8px;font-size:12px;color:var(--muted);text-align:center;
 
   /* ---- Rutas ---- */
   var screens=[].slice.call(document.querySelectorAll('.screen'));
-  var navmap={vpo:'comprar',valorar:'inicio'};
+  var navmap={vpo:'comprar',valorar:'inicio',propiedades:'inicio'};
   function route(){
     var h=(location.hash||'#inicio').slice(1);
     if(!screens.some(function(s){return s.dataset.s===h}))h='inicio';
@@ -722,6 +739,25 @@ footer.legal{margin-top:8px;font-size:12px;color:var(--muted);text-align:center;
       };
     });
   }
+
+  /* ---- Propiedades en venta (solo las de Samuel) ----
+     Para actualizar: añadir o quitar un bloque. f = carpeta/versión de fotos, n = números de foto. */
+  var PROPS=[
+    {ref:'3132-15237',t:'Piso junto a Las Canteras',z:'León y Castillo · Santa Catalina',p:370000,d:['2 hab.','2 baños','86 m²','Ascensor','Garaje'],f:'30704653/4',n:[1,3,5,7,11,2]},
+    {ref:'3132-00375',t:'Casa amplia con garaje',z:'Don Pedro Infinito · Schamann',p:372000,d:['5 hab.','3 baños','336 m²','Garaje'],f:'30827853/3',n:[1,3,6,8,9,10]},
+    {ref:'3132-15288',t:'Piso en Guanarteme',z:'Calle Pelayo · Guanarteme',p:243000,d:['2 hab.','1 baño','50 m²','Ascensor'],f:'30704693/4',n:[6,4,7,9,10,1]},
+    {ref:'3132-00373',t:'Casa en San José',z:'Samaniego · San Juan - San José',p:140000,d:['4 hab.','2 baños','138 m²'],f:'30970702/3',n:[1,2,6,7,10]},
+    {ref:'3132-15297',t:'Finca rústica con casa y terreno',z:'Los Silos · Vega de San Mateo',p:85000,d:['1 dorm.','1 baño','52 m² casa','645 m² terreno'],x:'Para reformar. Solo compra al contado (no hipotecable). El coche se deja a unos 2 minutos a pie.',f:'30704688/3',n:[1,2,3,10,11]}
+  ];
+  $('props').innerHTML=PROPS.map(function(c){
+    var fotos=c.n.map(function(k){return '<img loading="lazy" referrerpolicy="no-referrer" src="https://fotos15.apinmo.com/11148/'+c.f+'-'+k+'.jpg" alt="'+c.t+'">'}).join('');
+    var msg='Hola Samuel, me interesa la propiedad "'+c.t+'" ('+c.z+'), ref. '+c.ref+', '+eur(c.p)+'. ¿Me das más información?';
+    return '<article class="card prop"><div class="gal" tabindex="0" aria-label="Fotos">'+fotos+'</div><div class="in">'+
+      '<div class="price">'+eur(c.p)+'</div><h3>'+c.t+'</h3><p class="note">'+c.z+' · Ref. '+c.ref+'</p>'+
+      '<div class="awards">'+c.d.map(function(x){return '<span class="chip">'+x+'</span>'}).join('')+'</div>'+
+      (c.x?'<p class="note">'+c.x+'</p>':'')+
+      '<a class="btn wa block" href="'+wa(msg)+'" target="_blank" rel="noopener">Me interesa</a></div></article>';
+  }).join('');
 
   /* ---- Enlaces de WhatsApp ---- */
   $('waDocs').href=wa('Hola Samuel, necesito ayuda para reunir la documentación para vender mi vivienda.');
